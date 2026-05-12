@@ -1,0 +1,227 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Peinture & Passion - Accueil{% endblock %}
+
+{% block stylesheets %}
+<style>
+    :root {
+        --primary: #c19a6b;
+        --secondary: #2c3e50;
+        --accent: #e74c3c;
+        --white: #ffffff;
+        --glass: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+        background: #0f172a;
+        color: var(--white);
+        overflow-x: hidden;
+    }
+
+    .hero {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)), url('{{ asset('images/home_bg.png') }}');
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        transform: scale(1.1);
+        animation: slowZoom 20s infinite alternate;
+    }
+
+    @keyframes slowZoom {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+
+    .content {
+        text-align: center;
+        z-index: 1;
+        max-width: 800px;
+        padding: 2rem;
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, #fff, var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -1px;
+    }
+
+    p {
+        font-size: 1.25rem;
+        color: #94a3b8;
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+    }
+
+    .cta-container {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: #1a1a1a;
+        box-shadow: 0 4px 15px rgba(193, 154, 107, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(193, 154, 107, 0.5);
+        background: #d4ac7d;
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--white);
+        border: 1px solid var(--glass-border);
+    }
+
+    .btn-outline:hover {
+        background: var(--glass-border);
+        transform: translateY(-3px);
+    }
+
+    /* Floating shapes for animation */
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        z-index: -1;
+        opacity: 0.4;
+        animation: float 10s infinite alternate;
+    }
+
+    .shape-1 {
+        width: 300px;
+        height: 300px;
+        background: #6366f1;
+        top: -50px;
+        right: -50px;
+    }
+
+    .shape-2 {
+        width: 400px;
+        height: 400px;
+        background: #a855f7;
+        bottom: -100px;
+        left: -100px;
+        animation-delay: -5s;
+    }
+
+    @keyframes float {
+        from { transform: translate(0, 0) scale(1); }
+        to { transform: translate(50px, 50px) scale(1.1); }
+    }
+
+    /* Custom Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: rgba(15, 23, 42, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .logo span {
+        color: var(--primary);
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+    <nav>
+        <div class="logo">Art<span>Sphere</span></div>
+        <div class="nav-links">
+            {% if app.user %}
+                <a href="{{ path('app_logout') }}" class="btn btn-outline" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Déconnexion</a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-outline" style="padding: 0.6rem 1.5rem; font-size: 0.9rem; border: none;">Connexion</a>
+                <a href="{{ path('app_register') }}" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">S'inscrire</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-bg"></div>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        
+        <section class="content">
+            <h1>L'Art de Demain, <br>Aujourd'hui.</h1>
+            <p>Découvrez une collection unique d'œuvres d'art contemporaines. Exprimez votre passion pour la peinture et rejoignez une communauté d'artistes et de collectionneurs.</p>
+            
+            <div class="cta-container">
+                {% if not app.user %}
+                    <a href="{{ path('app_login') }}" class="btn btn-primary">Commencer l'Aventure</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-outline">Créer un Compte</a>
+                {% else %}
+                    <a href="#" class="btn btn-primary">Explorer la Galerie</a>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - ArtSphere{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body {
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .form-control {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+        }
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #c19a6b;
+            color: #fff;
+            box-shadow: none;
+        }
+        .btn-primary {
+            background: #c19a6b;
+            border: none;
+            border-radius: 10px;
+            padding: 0.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #d4ac7d;
+            transform: translateY(-2px);
+        }
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo-text span {
+            color: #c19a6b;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="login-card">
+        <div class="logo-text">Art<span>Sphere</span></div>
+        
+        <form method="post">
+            {% if error %}
+                <div class="alert alert-danger py-2" style="font-size: 0.9rem;">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="mb-3 text-center">
+                    Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}" class="text-info">Déconnexion</a>
+                </div>
+            {% endif %}
+
+            <h2 class="h4 mb-4 text-center fw-bold">Se connecter</h2>
+            
+            <div class="mb-3">
+                <label for="inputEmaillogin" class="form-label text-secondary small">Email</label>
+                <input type="email" value="{{ last_username }}" name="emaillogin" id="inputEmaillogin" class="form-control" placeholder="votre@email.com" autocomplete="email" required autofocus>
+            </div>
+            
+            <div class="mb-4">
+                <label for="inputPassword" class="form-label text-secondary small">Mot de passe</label>
+                <input type="password" name="password" id="inputPassword" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+            <button class="btn btn-primary w-100 mb-3" type="submit">
+                Connexion
+            </button>
+            
+            <div class="text-center small">
+                Pas encore de compte ? <a href="{{ path('app_register') }}" style="color: #c19a6b; text-decoration: none;">Inscrivez-vous</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

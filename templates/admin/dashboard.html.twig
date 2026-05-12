@@ -1,0 +1,75 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Tableau de bord{% endblock %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4 bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-palette me-2"></i>Peintures</h5>
+                    <p class="card-text display-4">{{ countPeintures }}</p>
+                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\PeintureCrudController') }}" class="btn btn-light btn-sm text-primary">Voir la liste</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4 bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-list me-2"></i>Catégories</h5>
+                    <p class="card-text display-4">{{ countCategories }}</p>
+                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\CategorieCrudController') }}" class="btn btn-light btn-sm text-success">Gérer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4 bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-comments me-2"></i>Commentaires</h5>
+                    <p class="card-text display-4">{{ countCommentaires }}</p>
+                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\CommentaireCrudController') }}" class="btn btn-light btn-sm text-info">Modérer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3 class="card-title">Dernières peintures ajoutées</h3>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-valign-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prix</th>
+                        <th>Vente</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for peinture in latestPeintures %}
+                        <tr>
+                            <td>{{ peinture.nomp }}</td>
+                            <td>{{ peinture.prix }} €</td>
+                            <td>
+                                {% if peinture.enVente %}
+                                    <span class="badge badge-success">Oui</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">Non</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ ea_url().setController('App\\Controller\\Admin\\PeintureCrudController').setAction('edit').setEntityId(peinture.id) }}" class="btn btn-sm btn-link">Éditer</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">Aucune peinture trouvée.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

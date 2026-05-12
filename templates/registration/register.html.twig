@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - ArtSphere{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body {
+            background: #0f172a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            padding: 2rem 0;
+        }
+        .register-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .form-control {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff !important;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+        }
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #c19a6b;
+            box-shadow: none;
+        }
+        .form-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+        .btn-primary {
+            background: #c19a6b;
+            border: none;
+            border-radius: 10px;
+            padding: 0.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #d4ac7d;
+            transform: translateY(-2px);
+        }
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo-text span {
+            color: #c19a6b;
+        }
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .form-check-input:checked {
+            background-color: #c19a6b;
+            border-color: #c19a6b;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="register-card">
+        <div class="logo-text">Art<span>Sphere</span></div>
+        
+        <h2 class="h4 mb-4 text-center fw-bold">Créer un compte</h2>
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm, {'attr': {'class': 'row g-3'}}) }}
+            <div class="col-12">
+                {{ form_label(registrationForm.emaillogin, 'Adresse Email', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(registrationForm.emaillogin, {'attr': {'class': 'form-control', 'placeholder': 'exemple@art.com'}}) }}
+            </div>
+
+            <div class="col-12">
+                {{ form_label(registrationForm.cin, 'Numéro CIN', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(registrationForm.cin, {'attr': {'class': 'form-control', 'placeholder': '8 chiffres'}}) }}
+            </div>
+            
+            <div class="col-12">
+                {{ form_label(registrationForm.plainPassword, 'Mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control', 'placeholder': 'Minimum 6 caractères'}}) }}
+            </div>
+
+            <div class="col-12 my-4">
+                <div class="form-check">
+                    {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(registrationForm.agreeTerms, 'J\'accepte les conditions d\'utilisation', {'label_attr': {'class': 'form-check-label small text-secondary'}}) }}
+                </div>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary w-100">S'inscrire maintenant</button>
+            </div>
+            
+            <div class="col-12 text-center mt-4 small">
+                Déjà inscrit ? <a href="{{ path('app_login') }}" style="color: #c19a6b; text-decoration: none;">Connectez-vous</a>
+            </div>
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}
